@@ -12,13 +12,15 @@ export const useLocalStorage = <T>(
   // State to store our value
   const [value, setValue] = useState<T>(initialValue);
 
-  // Get from local storage only during initial render
+  // Read from local storage on mount and whenever `key` changes
   useEffect(() => {
     // Parse stored json or return initialValue
     const item = window.localStorage.getItem(key);
     const parsedValue: T = item ? JSON.parse(item) : initialValue;
     setValue(parsedValue);
-  }, [key, initialValue]); // Only re-run on change in `key` or `initialValue`
+    // `initialValue` is left out: an inline object is new on every render and would loop
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
 
   // Return a wrapper function that provides access to the stored value
   // and a setter function to update it
