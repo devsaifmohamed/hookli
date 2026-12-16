@@ -3,6 +3,10 @@
 All notable changes are documented here. This project follows semantic versioning.
 Releases are also published at https://github.com/devsaifmohamed/hookli/releases.
 
+## Unreleased
+- Fix: `useLocalStorage` no longer re-renders endlessly when the initial value is an inline object or array.
+- Behaviour change: `useLocalStorage` uses `initialValue` on mount and when `key` changes. Changing only `initialValue` later no longer resets the state, as in `useSessionStorage` and `useLocalStorageWithExpiry`.
+
 ## 1.7.0 — 2026-11-20
 - `useEventListener`, `useHover` and `useResizeObserver` accept the element itself as well as a ref (`RefObject<T> | T | null`). Keep the element in state with `ref={setEl}` to follow an element that a child component mounts with its own state, which a `useRef` cannot report. `null` attaches nothing. Refs work as before.
 - Docs: a "mounted by a child component" example for each of the three hooks.
