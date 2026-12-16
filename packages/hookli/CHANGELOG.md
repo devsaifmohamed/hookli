@@ -3,7 +3,7 @@
 All notable changes are documented here. This project follows semantic versioning.
 Releases are also published at https://github.com/devsaifmohamed/hookli/releases.
 
-## Unreleased
+## 1.7.1 — 2026-12-16
 - Fix: `useLocalStorage` no longer re-renders endlessly when the initial value is an inline object or array.
 - Behaviour change: `useLocalStorage` uses `initialValue` on mount and when `key` changes. Changing only `initialValue` later no longer resets the state, as in `useSessionStorage` and `useLocalStorageWithExpiry`.
 
